@@ -817,7 +817,7 @@
     .pay-total.show { display: block; }
     .pay-total strong { color: var(--brand-dark); font-size: 1.05rem; }
 
-    .pay-info { width: 100%; display: grid; gap: 8px; }
+    .pay-info { width: 100%; display: grid, gap: 8px; }
 
     .pay-row {
       display: flex;
@@ -1090,7 +1090,7 @@
 
   <script>
     const CONFIG = {
-      API_URL: 'https://script.google.com/macros/s/AKfycbyLroMBOLQbq70ztOo5ylNIwZI2cDIJo6C8-5ab-AkKz5oazrqXUFP5VXvSxiCr6RPJnw/exec',
+      API_URL: 'https://script.google.com/macros/s/AKfycbxpQ0L56SvfKFeSdXw08NQqMI3ptqRbJz-2axwvK3eRBm_pX5rOOHiLYoKiazws7Z3M/exec',
       ORGANIZER_WHATSAPP: '5511987194156',
       STORAGE_KEY: 'rifa_minhas_reservas_v2',
       MAX_PER_TIME: 5,
@@ -1152,12 +1152,21 @@
       return [...list].sort((a, b) => Number(a) - Number(b));
     }
 
-    function buildWhatsAppUrl(numeros, nome, total) {
+    function buildWhatsAppUrl(numeros, nome, total, reservedAt) {
       const orgPhone = sanitizeOrganizerPhone(CONFIG.ORGANIZER_WHATSAPP);
       if (!orgPhone) return '#';
       const plural = numeros.length > 1;
       const valor = total > 0 ? ` no valor de ${formatBRL(total)}` : '';
-      const msg = `Olá! Reservei ${plural ? 'os números' : 'o número'} ${numeros.join(', ')} da rifa Salvando a Nina em nome de ${nome} e fiz o pagamento via Pix${valor}. Segue meu comprovante para confirmação.`;
+      const reservaDate = reservedAt instanceof Date && !isNaN(reservedAt.getTime())
+        ? reservedAt
+        : new Date();
+      const dataReserva = reservaDate.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+      const horaReserva = reservaDate.toLocaleTimeString('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const msg = `Olá! Reservei ${plural ? 'os números' : 'o número'} ${numeros.join(', ')} da rifa Salvando a Nina em nome de ${nome} e fiz o pagamento via Pix${valor}. Reserva realizada em ${dataReserva} às ${horaReserva}. Segue meu comprovante para confirmação.`;
       return `https://wa.me/${orgPhone}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1223,6 +1232,10 @@
       const nextExpiry = Math.min(...mine.map((r) => new Date(r.expiresAt).getTime()));
       const remainingSec = Math.floor((nextExpiry - Date.now()) / 1000);
       const total = CONFIG.PRICE_PER_NUMBER > 0 ? CONFIG.PRICE_PER_NUMBER * numeros.length : 0;
+      const reservationRecord = mine[mine.length - 1];
+      const reservedAt = reservationRecord.reservedAt
+        ? new Date(reservationRecord.reservedAt)
+        : new Date(nextExpiry - (30 * 60 * 1000));
 
       document.getElementById('resNumText').textContent = numeros.join(', ');
       document.getElementById('resNameText').textContent = nome;
@@ -1240,7 +1253,7 @@
       }
 
       const waLink = document.getElementById('whatsappConfirmLink');
-      const url = buildWhatsAppUrl(numeros, nome, total);
+      const url = buildWhatsAppUrl(numeros, nome, total, reservedAt);
       waLink.href = url;
       waLink.style.display = url === '#' ? 'none' : 'flex';
 
@@ -1326,7 +1339,7 @@
         tile.setAttribute('aria-pressed', String(isSelected));
         tile.addEventListener('click', () => toggleSelect(numero));
       } else if (safeStatus === 'Reservado') {
-        subSpan.textContent = item.remainingSeconds > 0 ? formatTime(item.remainingSeconds) : 'reservado';
+        subSpan.textContent = 'reservado';
         tile.disabled = true;
       } else {
         subSpan.textContent = 'indisp.';
@@ -1480,7 +1493,12 @@
         const merged = loadMyReservations().filter((r) => !reservedNums.includes(String(r.numero)));
         saveMyReservations([
           ...merged,
-          ...reservedNums.map((n) => ({ numero: n, nome: nomeFinal, expiresAt }))
+          ...reservedNums.map((n) => ({
+            numero: n,
+            nome: nomeFinal,
+            expiresAt,
+            reservedAt: new Date().toISOString()
+          }))
         ]);
 
         const missing = nums.filter((n) => !reservedNums.includes(n));
@@ -1533,15 +1551,6 @@
     });
 
     refreshBtn.addEventListener('click', () => loadNumbers({ clearSelection: true }));
-
-    setInterval(() => {
-      renderMyReservation();
-      allItems.forEach((item) => {
-        if (item.status === 'Reservado' && item.remainingSeconds > 0) {
-          item.remainingSeconds -= 1;
-        }
-      });
-    }, 1000);
 
     setInterval(() => loadNumbers(), 30000);
 
