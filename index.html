@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Salvando a Nina — Rifa Solidária</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FDF8F2;
+      --card: #ffffff;
+      --text: #2D1E16;
+      --muted: #7A6658;
+      --line: #F0E3D3;
+      --ink: #3D261A;
+
+      --brand-primary: #D97724;
+      --brand-dark: #A65012;
+      --brand-gold: #E5A93C;
+      --brand-soft: #FBF4EB;
+      --brand-cream: #FFFBF4;
+
+      /* Azul para números selecionados */
+      --blue-selected: #1E6091;
+      --blue-selected-hover: #164E78;
+      --blue-selected-soft: #E2ECF5;
+
+      /* Verde para disponíveis */
+      --green-free: #2A9D57;
+      --green-free-hover: #228046;
+      --green-free-soft: #EAF7EE;
+
+      /* Vermelho/Coral para reservados e indisponíveis */
+      --red-res: #D94B36;
+      --red-soft: #FDEEEB;
+
+      --whatsapp: #25D366;
+      --whatsapp-hover: #20BA58;
+
+      --font-title: "Fraunces", Georgia, serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 140px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(800px 400px at 100% 0%, rgba(217, 119, 36, 0.08), transparent 60%),
+        radial-gradient(700px 350px at 0% 15%, rgba(229, 169, 60, 0.10), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .paw-icon {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: -0.14em;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* ---------- Hero ---------- */
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 28px 24px 24px;
+      margin-bottom: 18px;
+      color: #FFF;
+      background: linear-gradient(135deg, #3A1F13 0%, #75391A 45%, #B4561E 100%);
+      box-shadow: 0 16px 36px rgba(58, 31, 19, 0.22);
+      border: 1px solid #75391A;
+    }
+
+    .hero-paw {
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 170px;
+      height: 170px;
+      fill: #FFF;
+      opacity: 0.07;
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFD2A8;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      position: relative;
+      margin: 0 0 10px;
+      font-family: var(--font-title);
+      font-size: 2.3rem;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---------- Foto da Nina Integrada ---------- */
+    .nina-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin: 14px 0 16px;
+    }
+
+    .nina-avatar-box {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid #FFF;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      background: #EEDCC8;
+      z-index: 1;
+    }
+
+    .nina-photos {
+      position: relative;
+      width: 170px;
+      height: 120px;
+      flex: 0 0 170px;
+    }
+
+    .nina-photo-extra {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 90px;
+      border: 3px solid #FFF;
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      background: #EEDCC8;
+      z-index: 2;
+    }
+
+    .nina-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nina-tag {
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #D94B36;
+      color: #FFF;
+      font-size: 0.52rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .nina-caption {
+      flex: 1;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.35;
+    }
+
+    .nina-caption strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #FFE6CC;
+      margin-bottom: 2px;
+    }
+
+    .lead {
+      position: relative;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .draw-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .draw-pill strong { color: #FFE6CC; font-weight: 700; }
+
+    .legend {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+
+    .legend i {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      display: inline-block;
+      border: 1.5px solid transparent;
+    }
+
+    .lg-free { background: var(--green-free); border-color: #A3D9B5 !important; }
+    .lg-sel  { background: var(--blue-selected); border-color: #92B7D6 !important; }
+    .lg-res  { background: #E8A398; border-color: #F5D2CC !important; }
+    .lg-unav { background: #EED3CD; border-color: #E2B6AE !important; }
+
+    /* ---------- Minhas reservas ---------- */
+    .reservation-banner {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(217, 119, 36, 0.1);
+      position: relative;
+    }
+
+    .reservation-banner::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 18px; bottom: 18px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--brand-primary);
+    }
+
+    .reservation-banner.active { display: block; }
+    .rb-title { font-size: 0.95rem; }
+
+    .timer-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--red-soft);
+      color: #B82E1A;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 8px 0 6px;
+      font-size: 0.82rem;
+    }
+
+    .rb-hint { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--whatsapp);
+      color: #FFF;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.25);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .wa-btn:hover { background: var(--whatsapp-hover); transform: translateY(-1px); }
+
+    /* ---------- Painel dos números ---------- */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 12px 32px rgba(58, 31, 19, 0.05);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: #F5EDE2;
+      border-radius: 999px;
+    }
+
+    .filter-btn, .refresh-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { color: var(--ink); }
+
+    .filter-btn.active {
+      background: #FFF;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(58, 31, 19, 0.1);
+    }
+
+    .refresh-btn {
+      background: var(--ink);
+      color: #FFF;
+      padding: 8px 16px;
+    }
+
+    .refresh-btn:hover { background: #543322; }
+
+    /* ---------- Grade ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 9px;
+      }
+    }
+
+    .num-tile {
+      font-family: inherit;
+      border-radius: 14px;
+      padding: 10px 2px 8px;
+      text-align: center;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.12s ease, background-color 0.12s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .num-tile:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .num-label { display: block; font-size: 1rem; line-height: 1.2; }
+
+    .num-sub {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+      opacity: 0.85;
+      min-height: 0.9em;
+    }
+
+    .num-tile.Livre {
+      background: var(--green-free-soft);
+      border-color: #BCE2C9;
+      color: #175D33;
+    }
+
+    .num-tile.Livre:hover {
+      background: #DDF3E4;
+      border-color: var(--green-free);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(42, 157, 87, 0.18);
+    }
+
+    .num-tile.Livre:active { transform: scale(0.95); }
+
+    /* Azul quando selecionado */
+    .num-tile.Selecionado,
+    .num-tile.Minha {
+      background: linear-gradient(150deg, #2473AB, #174E75);
+      border-color: #174E75;
+      color: #FFF;
+      box-shadow: 0 6px 14px rgba(30, 96, 145, 0.3);
+    }
+
+    .num-tile.Selecionado:hover { transform: translateY(-2px); }
+    .num-tile.Minha { cursor: default; }
+
+    .num-tile.Reservado {
+      background: #FBE6E2;
+      border-color: #E8A398;
+      color: #9C3020;
+      cursor: not-allowed;
+    }
+
+    .num-tile.Indisponível {
+      background:
+        repeating-linear-gradient(135deg, rgba(156, 48, 32, 0.05) 0 6px, transparent 6px 12px),
+        #F8ECE9;
+      border-color: #EAD0CA;
+      color: #9C3020;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 12px 12px;
+      font-size: 0.92rem;
+    }
+
+    /* ---------- Barra de seleção flutuante ---------- */
+    .select-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      z-index: 40;
+      padding: 0 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+    }
+
+    .select-bar.active { display: block; }
+
+    .select-bar-inner {
+      pointer-events: auto;
+      max-width: 618px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #2D1E16;
+      color: #FFF;
+      border-radius: 20px;
+      padding: 12px 12px 12px 18px;
+      box-shadow: 0 16px 36px rgba(45, 30, 22, 0.35);
+    }
+
+    .select-info { flex: 1; min-width: 0; }
+    .select-count { font-weight: 700; font-size: 0.9rem; color: #FFE6CC; }
+    .select-list {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-ghost, .btn-primary {
+      font-family: inherit;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--line); }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+    .select-bar .btn-ghost {
+      color: rgba(255, 255, 255, 0.75);
+      border-color: rgba(255, 255, 255, 0.2);
+      padding: 10px 14px;
+    }
+    .select-bar .btn-ghost:hover { color: #FFF; border-color: #FFF; }
+
+    .btn-primary {
+      background: linear-gradient(150deg, #2473AB, #174E75);
+      color: #FFF;
+      box-shadow: 0 6px 14px rgba(30, 96, 145, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 30, 22, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 22px 20px;
+      box-shadow: 0 20px 48px rgba(45, 30, 22, 0.25);
+    }
+
+    .modal h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .modal .sub { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+    .chip {
+      background: var(--blue-selected);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .field { margin-top: 15px; }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FAF6F0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field input:focus { border-color: var(--brand-primary); background: #FFF; outline: none; }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .modal-actions .btn-ghost, .modal-actions .btn-primary { flex: 1; }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #B82E1A;
+      min-height: 18px;
+    }
+
+    /* ---------- Aviso rápido ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 110px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #FFF;
+      font-size: 0.85rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      max-width: calc(100% - 32px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(45, 30, 22, 0.25);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Cartões de informação ---------- */
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(58, 31, 19, 0.04);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .card-title .paw-icon { color: var(--brand-primary); }
+
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .steps li { display: flex; gap: 12px; align-items: flex-start; }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #FFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(217, 119, 36, 0.2);
+    }
+
+    .step-text strong { display: block; font-size: 0.92rem; color: var(--ink); }
+    .step-text span { font-size: 0.85rem; color: var(--muted); }
+
+    /* ---------- Prêmios ---------- */
+    .prize-list { display: grid; gap: 10px; }
+
+    .prize-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #FAF6F0;
+      border: 1px solid var(--line);
+    }
+
+    .prize-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #FFF;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      color: var(--brand-primary);
+      font-size: 1.2rem;
+    }
+
+    .prize-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prize-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    .prize-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+
+    /* ---------- Progresso ---------- */
+    .progress-wrap { margin: 0 0 16px; }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-head strong { color: var(--text); }
+
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #F0E6D8;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D97724, #B4561E);
+      transition: width 0.4s ease;
+    }
+
+    /* ---------- Pagamento via Pix ---------- */
+    .rb-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-dark);
+      margin-bottom: 6px;
+    }
+
+    .pay-step {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .pay-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pay-total {
+      display: none;
+      margin: -2px 0 12px;
+      font-size: 0.92rem;
+    }
+
+    .pay-total.show { display: block; }
+    .pay-total strong { color: var(--brand-dark); font-size: 1.05rem; }
+
+    .pay-info { width: 100%; display: grid; gap: 8px; }
+
+    .pay-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #FAF6F0;
+      border: 1px solid var(--line);
+    }
+
+    .pay-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pay-value {
+      font-weight: 700;
+      font-size: 0.95rem;
+      word-break: break-all;
+      color: var(--ink);
+    }
+
+    .pay-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 4px; }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--brand-primary);
+      background: #FFF;
+      color: var(--brand-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover { background: var(--brand-primary); color: #FFF; }
+  </style>
+</head>
+<body>
+  <!-- Ícone reutilizável de patinha -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="icon-paw" viewBox="0 0 24 24">
+      <circle cx="7.2" cy="7.5" r="2.1" />
+      <circle cx="12" cy="5.8" r="2.2" />
+      <circle cx="16.8" cy="7.5" r="2.1" />
+      <circle cx="5.2" cy="12.2" r="1.8" />
+      <circle cx="18.8" cy="12.2" r="1.8" />
+      <path d="M12 11.4c-3.1 0-5.6 2.3-5.6 5.1 0 1.9 1.5 3.1 3.3 3.1 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.8 0 3.3-1.2 3.3-3.1 0-2.8-2.5-5.1-5.6-5.1z" />
+    </symbol>
+  </svg>
+
+  <div class="container">
+    <header class="hero">
+      <svg class="hero-paw" aria-hidden="true"><use href="#icon-paw"></use></svg>
+      <div class="eyebrow">
+        <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
+        <span>Rifa solidária</span>
+      </div>
+      <h1>Salvando a Nina</h1>
+
+      <!-- Seção Integrada da Foto da Nina -->
+      <div class="nina-section">
+        <div class="nina-photos">
+          <div class="nina-avatar-box">
+            <img
+              src="foto-nina.jpeg"
+              alt="Foto da Nina"
+              class="nina-img"
+              onerror="this.src='https://raw.githubusercontent.com/google/material-design-icons/master/png/action/pets/black_48dp.png'; this.style.padding='14px';"
+            />
+            <span class="nina-tag">NINA</span>
+          </div>
+          <div class="nina-photo-extra">
+            <img
+              src="foto-nina-2.jpeg"
+              alt="Outra foto da Nina"
+              class="nina-img"
+              onerror="this.onerror=null; this.src='foto-nina.jpeg';"
+            />
+          </div>
+        </div>
+        <div class="nina-caption">
+          <strong>Ajude a salvar a vida da Nina!</strong>
+          Ela foi resgatada a beira da morte, precisamos de ajuda para arcar com os custos do tratamento.
+          <p><em>*Para mais detalhes, nós chamem no Whatsapp</em></p>
+        </div>
+      </div>
+
+      <div class="draw-pill">
+        <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
+        <span>Data do sorteio: <strong id="drawDateText">16/01/2027</strong></span>
+      </div>
+
+      <div class="legend">
+        <span><i class="lg-free"></i>Disponível</span>
+        <span><i class="lg-sel"></i>Selecionado</span>
+        <span><i class="lg-res"></i>Reservado</span>
+        <span><i class="lg-unav"></i>Indisponível</span>
+      </div>
+    </header>
+
+    <section class="info-card" aria-labelledby="howTitle">
+      <h2 id="howTitle" class="card-title">
+        <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
+        <span>Como funciona</span>
+      </h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div class="step-text">
+            <strong>Escolha seus números</strong>
+            <span>Selecione até 5 números disponíveis (verdes).</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div class="step-text">
+            <strong>Reserve</strong>
+            <span>Informe nome e WhatsApp. Os números ficam reservados por até 30 minutos.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div class="step-text">
+            <strong>Pague com Pix</strong>
+            <span>Copie a chave pix e efetue o pagamento.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div class="step-text">
+            <strong>Envie o comprovante</strong>
+            <span>Envie o comprovante pelo WhatsApp para confirmação. Se o tempo acabar antes do envio, os números voltam a ficar disponíveis.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="info-card" aria-labelledby="prizesTitle">
+      <h2 id="prizesTitle" class="card-title">
+        <svg class="paw-icon" aria-hidden="true"><use href="#icon-paw"></use></svg>
+        <span>Prêmios da rifa</span>
+      </h2>
+      <div class="prize-list">
+        <div class="prize-row">
+          <div class="prize-logo-box">
+            <img src="logo-cusca-criativa.png" alt="Logo Cusca Criativa" class="prize-logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+            <svg class="paw-icon" style="display: none;" aria-hidden="true"><use href="#icon-paw"></use></svg>
+          </div>
+          <div class="prize-name"><span class="prize-index">1º</span>Bolsa Michael Kors Transversal Jet Set Travel</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Caixa de reserva ativada — Sem QR Code, apenas Chave Pix -->
+    <div id="myReservationBox" class="reservation-banner" aria-live="polite">
+      <div class="rb-kicker">Reserva feita</div>
+      <div class="rb-title"><strong>Seus números:</strong> <span id="resNumText"></span> — <span id="resNameText"></span></div>
+      <div class="timer-badge">Tempo restante: <span id="countdownText">30:00</span></div>
+
+      <div class="pay-step">
+        <h3 class="pay-title"><span class="step-num">3</span><span>Pague com Pix</span></h3>
+        <div id="payTotalRow" class="pay-total">Valor total: <strong id="payTotalText"></strong></div>
+
+        <div class="pay-info">
+          <div class="pay-row">
+            <span class="pay-label">Beneficiária</span>
+            <span class="pay-value" id="pixNameText"></span>
+          </div>
+          <div class="pay-row">
+            <span class="pay-label">Chave Pix</span>
+            <span class="pay-value" id="pixKeyText"></span>
+          </div>
+          <div class="pay-actions">
+            <button type="button" id="copyKeyBtn" class="copy-btn">
+              <span>📋 Copiar Chave Pix</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-step">
+        <h3 class="pay-title"><span class="step-num">4</span><span>Envie o comprovante</span></h3>
+        <div class="rb-hint">Envie o comprovante pelo WhatsApp para confirmação. Se o tempo acabar antes do envio, os números voltam a ficar disponíveis.</div>
+        <a id="whatsappConfirmLink" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+          Enviar comprovante no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-head">
+          <span id="progressLeft"></span>
+          <span id="progressRight"></span>
+        </div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar números">
+          <button class="filter-btn active" data-filter="ALL">Todos</button>
+          <button class="filter-btn" data-filter="Livre">Disponíveis</button>
+          <button class="filter-btn" data-filter="Reservado">Reservados</button>
+          <button class="filter-btn" data-filter="Indisponível">Indisponíveis</button>
+        </div>
+        <button id="refreshBtn" class="refresh-btn" type="button">Atualizar</button>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="statusMsg" class="status-msg">Carregando números...</div>
+    </section>
+  </div>
+
+  <!-- Barra com os números selecionados -->
+  <div id="selectBar" class="select-bar">
+    <div class="select-bar-inner">
+      <div class="select-info">
+        <div class="select-count" id="selectCount"></div>
+        <div class="select-list" id="selectList"></div>
+      </div>
+      <button type="button" id="clearSelBtn" class="btn-ghost">Limpar</button>
+      <button type="button" id="reserveBtn" class="btn-primary">Reservar</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Reservar números</h2>
+      <p class="sub">Os números ficam reservados por até 30 minutos para você efetuar o Pix.</p>
+      <div id="modalChips" class="chips"></div>
+
+      <form id="reserveForm" autocomplete="on">
+        <div class="field">
+          <label for="nomeInput">Seu nome completo</label>
+          <input id="nomeInput" name="nome" type="text" required maxlength="80" placeholder="Ex.: Ana Paula Souza" />
+        </div>
+        <div class="field">
+          <label for="whatsappInput">Seu WhatsApp (com DDD)</label>
+          <input id="whatsappInput" name="whatsapp" type="tel" required inputmode="tel" maxlength="20" placeholder="Ex.: (11) 99999-9999" />
+        </div>
+
+        <!-- Campo honeypot anti-bot -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="websiteInput">Site</label>
+          <input id="websiteInput" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div id="modalFeedback" class="feedback"></div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn-ghost">Cancelar</button>
+          <button type="submit" id="confirmReserveBtn" class="btn-primary">Reservar por 30 min</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbyLroMBOLQbq70ztOo5ylNIwZI2cDIJo6C8-5ab-AkKz5oazrqXUFP5VXvSxiCr6RPJnw/exec',
+      ORGANIZER_WHATSAPP: '5511987194156',
+      STORAGE_KEY: 'rifa_minhas_reservas_v2',
+      MAX_PER_TIME: 5,
+      DRAW_DATE: '16/01/2027',
+
+      // Pix
+      PIX_KEY: 'ebe8c7af-58e4-4929-993b-25f10cde30a2', // Altere para a chave exata desejada
+      PIX_NAME: 'Thais de Sousa Santos',
+      PRICE_PER_NUMBER: 10
+    };
+
+    const ALLOWED_STATUSES = new Set(['Livre', 'Reservado', 'Indisponível']);
+    let allItems = [];
+    let activeFilter = 'ALL';
+    const selected = new Set();
+    let toastTimer = null;
+    let lastMineCount = -1;
+
+    const gridEl = document.getElementById('grid');
+    const statusMsgEl = document.getElementById('statusMsg');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalChips = document.getElementById('modalChips');
+    const reserveForm = document.getElementById('reserveForm');
+    const nomeInput = document.getElementById('nomeInput');
+    const whatsappInput = document.getElementById('whatsappInput');
+    const websiteInput = document.getElementById('websiteInput');
+    const modalFeedback = document.getElementById('modalFeedback');
+    const confirmReserveBtn = document.getElementById('confirmReserveBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const myReservationBox = document.getElementById('myReservationBox');
+    const selectBar = document.getElementById('selectBar');
+    const toastEl = document.getElementById('toast');
+
+    /* ---------- Utilidades ---------- */
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function formatTime(totalSeconds) {
+      const safe = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+      const mins = String(Math.floor(safe / 60)).padStart(2, '0');
+      const secs = String(safe % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function formatBRL(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+    }
+
+    function sanitizeOrganizerPhone(phone) {
+      const digits = String(phone ?? '').replace(/\D/g, '');
+      return /^\d{10,15}$/.test(digits) ? digits : '';
+    }
+
+    function sortNumbers(list) {
+      return [...list].sort((a, b) => Number(a) - Number(b));
+    }
+
+    function buildWhatsAppUrl(numeros, nome, total) {
+      const orgPhone = sanitizeOrganizerPhone(CONFIG.ORGANIZER_WHATSAPP);
+      if (!orgPhone) return '#';
+      const plural = numeros.length > 1;
+      const valor = total > 0 ? ` no valor de ${formatBRL(total)}` : '';
+      const msg = `Olá! Reservei ${plural ? 'os números' : 'o número'} ${numeros.join(', ')} da rifa Salvando a Nina em nome de ${nome} e fiz o pagamento via Pix${valor}. Segue meu comprovante para confirmação.`;
+      return `https://wa.me/${orgPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (err) {
+          showToast('Não foi possível copiar. Copie manualmente.');
+        }
+        ta.remove();
+      }
+    }
+
+    /* ---------- Minhas reservas ---------- */
+    function loadMyReservations() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        const now = Date.now();
+        return list.filter((r) => {
+          const t = new Date(r.expiresAt).getTime();
+          return r && r.numero && t && !isNaN(t) && t > now;
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMyReservations(list) {
+      try {
+        if (list.length === 0) localStorage.removeItem(CONFIG.STORAGE_KEY);
+        else localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(list));
+      } catch (e) { }
+    }
+
+    function renderMyReservation() {
+      const mine = loadMyReservations();
+
+      if (mine.length !== lastMineCount) {
+        saveMyReservations(mine);
+        lastMineCount = mine.length;
+      }
+
+      if (mine.length === 0) {
+        myReservationBox.classList.remove('active');
+        return;
+      }
+
+      const numeros = sortNumbers(mine.map((r) => String(r.numero)));
+      const nome = String(mine[mine.length - 1].nome ?? '');
+      const nextExpiry = Math.min(...mine.map((r) => new Date(r.expiresAt).getTime()));
+      const remainingSec = Math.floor((nextExpiry - Date.now()) / 1000);
+      const total = CONFIG.PRICE_PER_NUMBER > 0 ? CONFIG.PRICE_PER_NUMBER * numeros.length : 0;
+
+      document.getElementById('resNumText').textContent = numeros.join(', ');
+      document.getElementById('resNameText').textContent = nome;
+      document.getElementById('countdownText').textContent = formatTime(remainingSec);
+
+      document.getElementById('pixNameText').textContent = CONFIG.PIX_NAME;
+      document.getElementById('pixKeyText').textContent = CONFIG.PIX_KEY;
+
+      const totalRow = document.getElementById('payTotalRow');
+      if (total > 0) {
+        document.getElementById('payTotalText').textContent = formatBRL(total);
+        totalRow.classList.add('show');
+      } else {
+        totalRow.classList.remove('show');
+      }
+
+      const waLink = document.getElementById('whatsappConfirmLink');
+      const url = buildWhatsAppUrl(numeros, nome, total);
+      waLink.href = url;
+      waLink.style.display = url === '#' ? 'none' : 'flex';
+
+      myReservationBox.classList.add('active');
+    }
+
+    /* ---------- Seleção ---------- */
+    function toggleSelect(numero) {
+      if (selected.has(numero)) {
+        selected.delete(numero);
+      } else {
+        if (selected.size >= CONFIG.MAX_PER_TIME) {
+          showToast(`Selecione até ${CONFIG.MAX_PER_TIME} números disponíveis.`);
+          return;
+        }
+        selected.add(numero);
+      }
+      renderGrid();
+      renderSelectBar();
+    }
+
+    function renderSelectBar() {
+      const nums = sortNumbers(selected);
+      if (nums.length === 0) {
+        selectBar.classList.remove('active');
+        return;
+      }
+      document.getElementById('selectCount').textContent =
+        `${nums.length} ${nums.length === 1 ? 'número selecionado' : 'números selecionados'} (máx. ${CONFIG.MAX_PER_TIME})`;
+      document.getElementById('selectList').textContent = nums.join(', ');
+      selectBar.classList.add('active');
+    }
+
+    function renderModalChips() {
+      modalChips.replaceChildren();
+      sortNumbers(selected).forEach((n) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = n;
+        modalChips.appendChild(chip);
+      });
+    }
+
+    /* ---------- Progresso ---------- */
+    function renderProgress() {
+      const total = allItems.length;
+      if (total === 0) return;
+      const livres = allItems.filter((i) => i.status === 'Livre').length;
+      const escolhidos = total - livres;
+      const pct = Math.round((escolhidos / total) * 100);
+
+      document.getElementById('progressLeft').innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = String(livres);
+      document.getElementById('progressLeft').append(strong, ` ${livres === 1 ? 'número disponível' : 'números disponíveis'}`);
+      document.getElementById('progressRight').textContent = `${escolhidos} de ${total} já escolhidos`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    /* ---------- Grade ---------- */
+    function createTile(item, myNums) {
+      const numero = String(item.numero ?? '');
+      const safeStatus = ALLOWED_STATUSES.has(item.status) ? item.status : 'Indisponível';
+      const isMine = safeStatus === 'Reservado' && myNums.has(numero);
+      const isSelected = safeStatus === 'Livre' && selected.has(numero);
+
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = `num-tile ${isMine ? 'Minha' : isSelected ? 'Selecionado' : safeStatus}`;
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'num-label';
+      numSpan.textContent = numero;
+
+      const subSpan = document.createElement('span');
+      subSpan.className = 'num-sub';
+
+      if (isMine) {
+        subSpan.textContent = 'seu';
+        tile.disabled = true;
+      } else if (safeStatus === 'Livre') {
+        subSpan.textContent = isSelected ? '✓' : '';
+        tile.setAttribute('aria-pressed', String(isSelected));
+        tile.addEventListener('click', () => toggleSelect(numero));
+      } else if (safeStatus === 'Reservado') {
+        subSpan.textContent = item.remainingSeconds > 0 ? formatTime(item.remainingSeconds) : 'reservado';
+        tile.disabled = true;
+      } else {
+        subSpan.textContent = 'indisp.';
+        tile.disabled = true;
+      }
+
+      tile.appendChild(numSpan);
+      tile.appendChild(subSpan);
+      return tile;
+    }
+
+    function renderGrid() {
+      const myNums = new Set(loadMyReservations().map((r) => String(r.numero)));
+
+      const filtered = allItems.filter((item) => {
+        if (activeFilter === 'ALL') return true;
+        return item.status === activeFilter;
+      });
+
+      gridEl.replaceChildren();
+
+      if (filtered.length === 0) {
+        statusMsgEl.textContent = allItems.length === 0
+          ? 'Carregando números...'
+          : 'Nenhum número encontrado para este filtro.';
+        statusMsgEl.style.display = 'block';
+        return;
+      }
+
+      statusMsgEl.style.display = 'none';
+      filtered.forEach((item) => gridEl.appendChild(createTile(item, myNums)));
+    }
+
+    /* ---------- Carregar números ---------- */
+    async function loadNumbers(options = {}) {
+      const { clearSelection = false } = options;
+
+      if (clearSelection) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = 'Atualizando...';
+      }
+      statusMsgEl.textContent = 'Atualizando números...';
+      statusMsgEl.style.display = allItems.length === 0 ? 'block' : 'none';
+
+      try {
+        const url = `${CONFIG.API_URL}${CONFIG.API_URL.includes('?') ? '&' : '?'}_=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
+
+        if (!data || !data.ok) {
+          throw new Error(data && data.error ? data.error : 'Falha ao carregar.');
+        }
+
+        allItems = Array.isArray(data.items) ? data.items : [];
+
+        if (clearSelection) {
+          selected.clear();
+        } else {
+          const stillFree = new Set(allItems.filter((i) => i.status === 'Livre').map((i) => String(i.numero)));
+          [...selected].forEach((n) => { if (!stillFree.has(n)) selected.delete(n); });
+        }
+
+        renderGrid();
+        renderSelectBar();
+        renderProgress();
+      } catch (err) {
+        if (allItems.length === 0) {
+          statusMsgEl.textContent = 'Não foi possível carregar os números agora. Tente atualizar.';
+          statusMsgEl.style.display = 'block';
+        } else {
+          showToast('Não foi possível atualizar agora.');
+        }
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Atualizar';
+      }
+    }
+
+    /* ---------- Modal e reserva ---------- */
+    function openModal() {
+      if (selected.size === 0) return;
+      renderModalChips();
+      modalFeedback.textContent = '';
+      modalBackdrop.classList.add('open');
+      nomeInput.focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    reserveForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nums = sortNumbers(selected);
+      if (nums.length === 0) return;
+
+      if (nums.length > CONFIG.MAX_PER_TIME) {
+        modalFeedback.textContent = `O limite é de ${CONFIG.MAX_PER_TIME} números por vez.`;
+        return;
+      }
+
+      if (websiteInput.value.trim() !== '') {
+        modalFeedback.textContent = 'Não foi possível concluir a reserva.';
+        return;
+      }
+
+      const nome = nomeInput.value.trim();
+      const whatsapp = whatsappInput.value.trim();
+      const phoneDigits = whatsapp.replace(/\D/g, '');
+
+      if (nome.length < 2) {
+        modalFeedback.textContent = 'Digite seu nome completo.';
+        return;
+      }
+      if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+        modalFeedback.textContent = 'Digite um WhatsApp válido com DDD.';
+        return;
+      }
+
+      confirmReserveBtn.disabled = true;
+      confirmReserveBtn.textContent = 'Reservando...';
+      modalFeedback.textContent = '';
+
+      try {
+        const res = await fetch(CONFIG.API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            numero: nums[0],
+            numeros: nums,
+            nome,
+            whatsapp,
+            website: ''
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data || !data.ok) {
+          modalFeedback.textContent = (data && data.error) || 'Não foi possível reservar este(s) número(s).';
+          await loadNumbers();
+          if (selected.size === 0) closeModal();
+          else renderModalChips();
+          return;
+        }
+
+        const reservedNums = (Array.isArray(data.numeros) && data.numeros.length > 0 ? data.numeros : nums).map(String);
+        const expiresAt = data.expiresAt;
+        const nomeFinal = data.nome ?? nome;
+
+        const merged = loadMyReservations().filter((r) => !reservedNums.includes(String(r.numero)));
+        saveMyReservations([
+          ...merged,
+          ...reservedNums.map((n) => ({ numero: n, nome: nomeFinal, expiresAt }))
+        ]);
+
+        const missing = nums.filter((n) => !reservedNums.includes(n));
+
+        selected.clear();
+        closeModal();
+        reserveForm.reset();
+        renderMyReservation();
+        renderSelectBar();
+
+        if (missing.length > 0) {
+          showToast(`Reservados: ${reservedNums.join(', ')}. Não foi possível reservar: ${missing.join(', ')}.`);
+        } else {
+          showToast('Números reservados! Agora copie a chave Pix para pagar.');
+        }
+
+        await loadNumbers({ clearSelection: true });
+        myReservationBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        modalFeedback.textContent = 'Erro de conexão ao tentar reservar.';
+      } finally {
+        confirmReserveBtn.disabled = false;
+        confirmReserveBtn.textContent = 'Reservar por 30 min';
+      }
+    });
+
+    /* ---------- Eventos ---------- */
+    document.getElementById('reserveBtn').addEventListener('click', openModal);
+    document.getElementById('clearSelBtn').addEventListener('click', () => {
+      selected.clear();
+      renderGrid();
+      renderSelectBar();
+    });
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.getElementById('copyKeyBtn').addEventListener('click', () => {
+      copyText(CONFIG.PIX_KEY, 'Chave Pix copiada com sucesso!');
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    refreshBtn.addEventListener('click', () => loadNumbers({ clearSelection: true }));
+
+    setInterval(() => {
+      renderMyReservation();
+      allItems.forEach((item) => {
+        if (item.status === 'Reservado' && item.remainingSeconds > 0) {
+          item.remainingSeconds -= 1;
+        }
+      });
+    }, 1000);
+
+    setInterval(() => loadNumbers(), 30000);
+
+    document.getElementById('drawDateText').textContent = CONFIG.DRAW_DATE;
+
+    renderMyReservation();
+    loadNumbers();
+  </script>
+</body>
+</html>
