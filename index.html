@@ -261,7 +261,7 @@
 
     .lg-free { background: var(--green-free); border-color: #A3D9B5 !important; }
     .lg-sel  { background: var(--blue-selected); border-color: #92B7D6 !important; }
-    .lg-res  { background: #E8A398; border-color: #F5D2CC !important; }
+    .lg-res  { background: #D8BF72; border-color: #F4E9C9 !important; }
     .lg-unav { background: #EED3CD; border-color: #E2B6AE !important; }
 
     /* ---------- Minhas reservas ---------- */
@@ -453,9 +453,9 @@
     .num-tile.Minha { cursor: default; }
 
     .num-tile.Reservado {
-      background: #FBE6E2;
-      border-color: #E8A398;
-      color: #9C3020;
+      background: #F8F0D8;
+      border-color: #D8BF72;
+      color: #705A1B;
       cursor: not-allowed;
     }
 
@@ -1344,7 +1344,9 @@
         tile.addEventListener('click', () => toggleSelect(numero));
       } else {
         const nome = String(item.nome ?? '').trim();
-        subSpan.textContent = nome ? `${nome} · ${safeStatus}` : safeStatus;
+        subSpan.textContent = safeStatus === 'Indisponível'
+          ? nome
+          : nome ? `${nome} · ${safeStatus}` : safeStatus;
         tile.disabled = true;
       }
 
