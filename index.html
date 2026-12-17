@@ -992,7 +992,7 @@
     </section>
 
     <!-- Caixa de reserva ativada — Sem QR Code, apenas Chave Pix -->
-    <div id="myReservationBox" class="reservation-banner" aria-live="polite">
+    <div id="myReservationBox" class="reservation-banner" aria-live="polite" tabindex="-1">
       <div class="rb-kicker">Reserva feita</div>
       <div class="rb-title"><strong>Seus números:</strong> <span id="resNumText"></span> — <span id="resNameText"></span></div>
       <div class="timer-badge">Tempo restante: <span id="countdownText">30:00</span></div>
@@ -1517,8 +1517,9 @@
           showToast('Números reservados! Agora copie a chave Pix para pagar.');
         }
 
-        await loadNumbers({ clearSelection: true });
         myReservationBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        myReservationBox.focus({ preventScroll: true });
+        await loadNumbers({ clearSelection: true });
       } catch (err) {
         modalFeedback.textContent = 'Erro de conexão ao tentar reservar.';
       } finally {
