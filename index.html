@@ -825,7 +825,7 @@
     .pay-total.show { display: block; }
     .pay-total strong { color: var(--brand-dark); font-size: 1.05rem; }
 
-    .pay-info { width: 100%; display: grid, gap: 8px; }
+    .pay-info { width: 100%; display: grid; gap: 8px; }
 
     .pay-row {
       display: flex;
@@ -1356,10 +1356,12 @@
     }
 
     function renderGrid() {
-      const filtered = allItems.filter((item) => {
-        if (activeFilter === 'ALL') return true;
-        return item.status === activeFilter;
-      });
+      const filtered = allItems
+        .filter((item) => {
+          if (activeFilter === 'ALL') return true;
+          return item.status === activeFilter;
+        })
+        .sort((a, b) => Number(a.numero) - Number(b.numero));
 
       gridEl.replaceChildren();
 
