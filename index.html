@@ -995,6 +995,7 @@
     <div id="myReservationBox" class="reservation-banner" aria-live="polite" tabindex="-1">
       <div class="rb-kicker">Reserva feita</div>
       <div class="rb-title"><strong>Seus números:</strong> <span id="resNumText"></span> — <span id="resNameText"></span></div>
+      <div class="rb-title"><strong>ID da reserva:</strong> <span id="resIdText"></span></div>
       <div class="timer-badge">Tempo restante: <span id="countdownText">30:00</span></div>
 
       <div class="pay-step">
@@ -1160,21 +1161,30 @@
       return [...list].sort((a, b) => Number(a) - Number(b));
     }
 
-    function buildWhatsAppUrl(numeros, nome, total, reservedAt) {
+    function buildWhatsAppUrl(reservations, total) {
       const orgPhone = sanitizeOrganizerPhone(CONFIG.ORGANIZER_WHATSAPP);
       if (!orgPhone) return '#';
-      const plural = numeros.length > 1;
-      const valor = total > 0 ? ` no valor de ${formatBRL(total)}` : '';
-      const reservaDate = reservedAt instanceof Date && !isNaN(reservedAt.getTime())
-        ? reservedAt
-        : new Date();
-      const dataReserva = reservaDate.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-      const horaReserva = reservaDate.toLocaleTimeString('pt-BR', {
-        timeZone: 'America/Sao_Paulo',
-        hour: '2-digit',
-        minute: '2-digit'
+      const groups = new Map();
+      reservations.forEach((reservation) => {
+        const reservationId = String(reservation.reservationId || 'ID não disponível');
+        if (!groups.has(reservationId)) {
+          groups.set(reservationId, {
+            nome: String(reservation.nome ?? ''),
+            numeros: [],
+            reservedAt: reservation.reservedAt
+          });
+        }
+        groups.get(reservationId).numeros.push(String(reservation.numero));
       });
-      const msg = `Rifa Bolsa Michael Kors\nOlá! Reservei ${plural ? 'os números' : 'o número'} ${numeros.join(', ')} em nome de ${nome}\nRealizei o pagamento via Pix${valor}.\nReserva realizada em ${dataReserva} às ${horaReserva}.\nSegue meu comprovante para confirmação.`;
+      const reservationDetails = [...groups.entries()].map(([reservationId, group]) => {
+        const reservedAt = new Date(group.reservedAt);
+        const dateText = !isNaN(reservedAt.getTime())
+          ? `${reservedAt.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} às ${reservedAt.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' })}`
+          : '';
+        return `ID da reserva: ${reservationId}\nNome: ${group.nome}\nNúmeros: ${sortNumbers(group.numeros).join(', ')}${dateText ? `\nReserva realizada em ${dateText}.` : ''}`;
+      }).join('\n\n');
+      const valor = total > 0 ? `\nValor total: ${formatBRL(total)}.` : '';
+      const msg = `Rifa Bolsa Michael Kors\nOlá! Realizei o pagamento via Pix.${valor}\n${reservationDetails}\nSegue meu comprovante para confirmação.`;
       return `https://wa.me/${orgPhone}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1237,16 +1247,14 @@
 
       const numeros = sortNumbers(mine.map((r) => String(r.numero)));
       const nome = String(mine[mine.length - 1].nome ?? '');
+      const reservationIds = [...new Set(mine.map((r) => String(r.reservationId || 'ID não disponível')))];
       const nextExpiry = Math.min(...mine.map((r) => new Date(r.expiresAt).getTime()));
       const remainingSec = Math.floor((nextExpiry - Date.now()) / 1000);
       const total = CONFIG.PRICE_PER_NUMBER > 0 ? CONFIG.PRICE_PER_NUMBER * numeros.length : 0;
-      const reservationRecord = mine[mine.length - 1];
-      const reservedAt = reservationRecord.reservedAt
-        ? new Date(reservationRecord.reservedAt)
-        : new Date(nextExpiry - (30 * 60 * 1000));
 
       document.getElementById('resNumText').textContent = numeros.join(', ');
       document.getElementById('resNameText').textContent = nome;
+      document.getElementById('resIdText').textContent = reservationIds.join(', ');
       document.getElementById('countdownText').textContent = formatTime(remainingSec);
 
       document.getElementById('pixNameText').textContent = CONFIG.PIX_NAME;
@@ -1261,7 +1269,7 @@
       }
 
       const waLink = document.getElementById('whatsappConfirmLink');
-      const url = buildWhatsAppUrl(numeros, nome, total, reservedAt);
+      const url = buildWhatsAppUrl(mine, total);
       waLink.href = url;
       waLink.style.display = url === '#' ? 'none' : 'flex';
 
@@ -1490,7 +1498,8 @@
         }
 
         const reservedNums = (Array.isArray(data.numeros) && data.numeros.length > 0 ? data.numeros : nums).map(String);
-        const expiresAt = data.expiresAt;
+        const reservationId = data.reservationId || '';
+        const expiresAt = data.expiresAt || new Date(Date.now() + ((data.reservationMinutes || 30) * 60 * 1000)).toISOString();
         const nomeFinal = data.nome ?? nome;
 
         const merged = loadMyReservations().filter((r) => !reservedNums.includes(String(r.numero)));
@@ -1498,9 +1507,10 @@
           ...merged,
           ...reservedNums.map((n) => ({
             numero: n,
+            reservationId,
             nome: nomeFinal,
             expiresAt,
-            reservedAt: new Date().toISOString()
+            reservedAt: data.reservedAt || new Date().toISOString()
           }))
         ]);
 
