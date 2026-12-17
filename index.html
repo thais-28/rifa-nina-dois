@@ -1344,10 +1344,9 @@
         tile.addEventListener('click', () => toggleSelect(numero));
       } else {
         const nome = String(item.nome ?? '').trim();
-        subSpan.textContent = safeStatus === 'Indisponível'
-          ? nome
-          : nome ? `${nome} · ${safeStatus}` : safeStatus;
-        tile.disabled = true;
+        subSpan.textContent = nome || 'Indisponível';
+        tile.title = nome ? `${nome} — Indisponível` : 'Indisponível';
+        tile.setAttribute('aria-label', `${numero} - ${nome ? nome : 'Indisponível'}`);
       }
 
       tile.appendChild(numSpan);
