@@ -378,6 +378,21 @@
 
     .refresh-btn:hover { background: #543322; }
 
+    .search-input {
+      flex: 1 1 180px;
+      min-width: 160px;
+      max-width: 260px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: #FFF;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+
     /* ---------- Grade ---------- */
     .grid {
       display: grid;
@@ -1044,6 +1059,7 @@
           <button class="filter-btn" data-filter="Reservado">Reservados</button>
           <button class="filter-btn" data-filter="Indisponível">Indisponíveis</button>
         </div>
+        <input id="numberSearch" class="search-input" type="search" placeholder="Buscar número ou nome" aria-label="Buscar número ou nome" />
         <button id="refreshBtn" class="refresh-btn" type="button">Atualizar</button>
       </div>
 
@@ -1120,6 +1136,7 @@
 
     const gridEl = document.getElementById('grid');
     const statusMsgEl = document.getElementById('statusMsg');
+    const numberSearchEl = document.getElementById('numberSearch');
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalChips = document.getElementById('modalChips');
     const reserveForm = document.getElementById('reserveForm');
@@ -1363,10 +1380,13 @@
     }
 
     function renderGrid() {
+      const query = numberSearchEl.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
       const filtered = allItems
         .filter((item) => {
-          if (activeFilter === 'ALL') return true;
-          return item.status === activeFilter;
+          const matchesStatus = activeFilter === 'ALL' || item.status === activeFilter;
+          const number = String(item.numero ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+          const name = String(item.nome ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+          return matchesStatus && (!query || number.includes(query) || name.includes(query));
         })
         .sort((a, b) => Number(a.numero) - Number(b.numero));
 
@@ -1375,7 +1395,7 @@
       if (filtered.length === 0) {
         statusMsgEl.textContent = allItems.length === 0
           ? 'Carregando números...'
-          : 'Nenhum número encontrado para este filtro.';
+          : query ? 'Nenhum número encontrado para esta busca e filtro.' : 'Nenhum número encontrado para este filtro.';
         statusMsgEl.style.display = 'block';
         return;
       }
@@ -1563,6 +1583,8 @@
         renderGrid();
       });
     });
+
+    numberSearchEl.addEventListener('input', renderGrid);
 
     refreshBtn.addEventListener('click', () => loadNumbers({ clearSelection: true }));
 
